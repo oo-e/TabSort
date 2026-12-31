@@ -1,11 +1,17 @@
-import { getDomainGroups } from "./tab-organization.js";
+import { getDomainGroups, getDuplicateTabIds } from "./tab-organization.js";
 
 const extensionApi = globalThis.browser ?? globalThis.chrome;
 
 extensionApi.action.onClicked.addListener(async (clickedTab) => {
   try {
     const tabs = await extensionApi.tabs.query({ windowId: clickedTab.windowId });
-    const groups = getDomainGroups(tabs);
+    const duplicateTabIds = getDuplicateTabIds(tabs);
+    if (duplicateTabIds.length > 0) {
+      await extensionApi.tabs.remove(duplicateTabIds);
+    }
+
+    const remainingTabs = tabs.filter((tab) => !duplicateTabIds.includes(tab.id));
+    const groups = getDomainGroups(remainingTabs);
     const sortedTabIds = groups.flatMap(({ tabs: groupTabs }) =>
       groupTabs.map((tab) => tab.id)
     );
@@ -37,7 +43,7 @@ extensionApi.action.onClicked.addListener(async (clickedTab) => {
 
     await extensionApi.action.setBadgeText({ text: String(groups.length) });
     await extensionApi.action.setTitle({
-      title: `Organized tabs into ${groups.length} domain groups`
+      title: `Organized tabs into ${groups.length} domain groups; removed ${duplicateTabIds.length} duplicate tabs`
     });
   } catch (error) {
     console.error("Could not organize tabs by domain:", error);

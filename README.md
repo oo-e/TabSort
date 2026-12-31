@@ -12,6 +12,8 @@ tabs in the current window when you click its toolbar button.
   lexicographic order.
 - Leaves pinned tabs and non-HTTP(S) tabs untouched.
 - Reorganizes eligible tabs that are already in tab groups.
+- Removes duplicate unpinned HTTP(S) tabs with the exact same URL when you
+  organize tabs, keeping the first tab.
 
 ## Load the extension
 
