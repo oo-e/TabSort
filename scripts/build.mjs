@@ -18,4 +18,8 @@ for (const [browser, manifestFile] of [
     recursive: true,
     force: true
   });
+  await cp(resolve(root, "assets"), resolve(browserDirectory, "icons"), {
+    recursive: true,
+    force: true
+  });
 }
