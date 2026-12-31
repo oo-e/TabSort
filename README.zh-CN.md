@@ -20,7 +20,21 @@ npm run build
 ```
 
 - **Chrome：** 打开 `chrome://extensions`，启用“开发者模式”，选择“加载已解压的扩展程序”，然后选择 `dist/chrome`。
-- **Firefox：** 打开 `about:debugging#/runtime/this-firefox`，选择“此 Firefox”，再选择“临时载入附加组件”，并加载 `dist/firefox/manifest.json`。
+- **Firefox：** 打开 `about:debugging#/runtime/this-firefox`，选择“此 Firefox”，再选择“临时载入附加组件”，并加载 `dist/firefox/manifest.json`。最低要求为 Firefox 140（Android 版 Firefox 142）。
+
+## 发布到 Firefox Add-ons
+
+1. 运行 `npm run build` 构建扩展。
+2. 将 `dist/firefox` 目录中的内容打包成 ZIP，并确保压缩包根目录直接包含 `manifest.json`：
+
+   ```powershell
+   Compress-Archive -Path .\dist\firefox\* -DestinationPath .\tabsort-firefox-1.0.0.zip -Force
+   ```
+
+3. 登录 [Firefox 附加组件开发者中心](https://addons.mozilla.org/developers/)，选择 **Submit a New Add-on**。
+4. 选择 **On this site** 公开上架，上传 ZIP，填写扩展介绍等信息并提交审核。Mozilla 会验证并签名提交的扩展。
+
+发布更新时，先递增 `manifest.firefox.json` 中的版本号，再重新构建，并将新包上传到已有的扩展条目。请保持 Gecko 扩展 ID 不变。
 
 ## 测试
 
