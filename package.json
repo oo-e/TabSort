@@ -1,0 +1,11 @@
+{
+  "name": "domain-tab-organizer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A cross-browser extension for grouping tabs by domain and sorting by URL.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  }
+}

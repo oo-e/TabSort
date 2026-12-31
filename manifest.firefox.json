@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Domain Tab Organizer",
+  "version": "1.0.0",
+  "description": "Group the current window's tabs by domain and sort them by URL.",
+  "permissions": ["tabs"],
+  "action": {
+    "default_title": "Group tabs by domain and sort by URL"
+  },
+  "background": {
+    "scripts": ["src/background.js"],
+    "type": "module"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "domain-tab-organizer@example.com",
+      "strict_min_version": "138.0"
+    }
+  }
+}
