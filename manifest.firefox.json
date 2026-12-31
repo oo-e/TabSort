@@ -23,7 +23,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "domain-tab-organizer@example.com",
+      "id": "{9b52b3c1-8c11-4f90-83d9-a0ee05c4f6c2}",
       "data_collection_permissions": {
         "required": ["none"]
       },
