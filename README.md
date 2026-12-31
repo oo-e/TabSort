@@ -1,4 +1,4 @@
-# Domain Tab Organizer
+# TabSort
 
 Cross-browser extension to group tabs by domain and sort by URL. It organizes
 tabs in the current window when you click its toolbar button.

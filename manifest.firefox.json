@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Domain Tab Organizer",
+  "name": "TabSort",
   "version": "1.0.0",
   "description": "Group the current window's tabs by domain and sort them by URL.",
   "permissions": ["tabs"],
   "action": {
-    "default_title": "Group tabs by domain and sort by URL"
+    "default_title": "Group tabs by domain"
   },
   "background": {
     "scripts": ["src/background.js"],
